@@ -2,11 +2,21 @@ version: "v0.4"
 project:
   name: "Hitting times for resolvable designs in random hypergraphs"
   description: |-
-    A resolution of a design is a partition of its blocks into parallel classes, each of which partitions the point set. Fix integers $k>t\ge 1$ and $\lambda\ge 1$, and suppose that $k\mid n$ and the necessary divisibility conditions for the existence of a $t\text{-}(n,k,\lambda)$ design hold. Expose the $k$-subsets of an $n$-element set in a uniformly random order. We prove that, with high probability, a resolvable simple $t\text{-}(n,k,\lambda)$ design first appears exactly when every $t$-set has been covered at least $\lambda$ times. In particular, this determines the hitting time for Kirkman triple systems when $n\equiv 3\pmod{6}$.
+    A design is resolvable if its blocks can be partitioned into parallel classes, each of which partitions the point set. Fix integers $k>t\ge 1$ and $\lambda\ge 1$, and let $n$ tend to infinity through multiples of $k$ satisfying the necessary divisibility conditions for a $t\text{-}(n,k,\lambda)$ design.
 
-    For $t\ge 2$ and any fixed $0<\varepsilon<1$, we show that with high probability some design present at this hitting time admits at least $r^{(1-\varepsilon)M}$ distinct resolutions, where $M$ is the number of blocks and $r$ is the number of blocks through a point. We also determine the sharp threshold and the limiting probability throughout the critical window in a binomial $k$-uniform hypergraph on $n$ vertices. For $t\ge 2$, the same limiting probability holds even when we impose this lower bound on the number of resolutions.
+    Expose the $k$-subsets of an $n$-element set in a uniformly random order. We prove that, with high probability, a simple resolvable $t\text{-}(n,k,\lambda)$ design first appears exactly when every $t$-set has been covered at least $\lambda$ times. In particular, when $n\equiv 3\pmod{6}$, a Kirkman triple system appears with high probability as soon as the last pair is covered in the random triple process.
 
-    The key step for $t\ge 2$ is to construct sparse packings such that every completion to a design of index $\lambda$ admits this many resolutions. We obtain such a completion at the hitting time using the prescribed-packing lemma from our companion paper.
+    Let $M$ be the number of blocks in a $t\text{-}(n,k,\lambda)$ design and $r$ the number of blocks through a point. For $t\ge 2$ and any fixed $0<\varepsilon<1$, with high probability some design present at this hitting time admits at least $r^{(1-\varepsilon)M}$ distinct partitions of its blocks into parallel classes. This bound is asymptotically optimal in the exponent, since there are at most $r^M$ such partitions.
+
+    A key ingredient of our proof for $t\ge 2$ is the construction of partial Steiner systems, that is, collections of $k$-sets in which every $t$-set is covered at most once. These systems have small maximum $(t-1)$-degree and are constructed so that every $t\text{-}(n,k,\lambda)$ design containing one of them admits at least $r^{(1-\varepsilon)M}$ distinct partitions into parallel classes. We then apply the prescribed-packing lemma from our companion paper on hitting times for designs to obtain such a design at the hitting time.
+
+    We also determine the sharp threshold for the existence of a resolvable design in the binomial random $k$-uniform hypergraph $H^k(n,p)$. Write $N=\binom{n}{t}$ and $B=\binom{n-t}{k-t}$. For each fixed $x\in\mathbb R$, if
+
+    $$
+    pB=\log N+(\lambda-1)\log\log N-\log((\lambda-1)!)+x,
+    $$
+
+    then the probability that $H^k(n,p)$ contains a simple resolvable $t\text{-}(n,k,\lambda)$ design tends to $\exp(-e^{-x})$. For $t\ge 2$, the same limit holds for the probability that $H^k(n,p)$ contains a design admitting at least $r^{(1-\varepsilon)M}$ distinct partitions into parallel classes.
   authors: ["Abhishek Methuku"]
   responsible_maintainers: ["Abhishek Methuku"]
   license: "Apache-2.0"
@@ -15,7 +25,7 @@ classification:
   msc2020: ["05B05", "05C65", "05C80"]
 sources:
   - title: "Hitting times for resolvable designs in random hypergraphs"
-    authors: ["Dong Yeap Kang", "Hyunwoo Lee", "Abhishek Methuku"]
+    authors: ["Dong Yeap Kang", "Hyunwoo Lee", "Yongjin Lee", "Abhishek Methuku"]
     type: "paper"
     relationship: "formalizes"
     id: "Manuscript TeX source SHA-256 881b4dfde8b5e4ed04a234c345d32c4d805ca5fe7a9ec32f3d15a18d3e969b62"
@@ -24,7 +34,7 @@ sources:
       The title, abstract and byline were supplied separately from the
       English manuscript used for the proofs.
   - title: "Hitting times for designs in random hypergraphs"
-    authors: ["Dong Yeap Kang", "Hyunwoo Lee", "Abhishek Methuku"]
+    authors: ["Dong Yeap Kang", "Hyunwoo Lee", "Yongjin Lee", "Abhishek Methuku"]
     type: "paper"
     relationship: "other"
     id: "Manuscript TeX source SHA-256 2db895da344cb9b0f6676a65f5a9038cfd5e9af73ec42a5aa393823c01301b55"
