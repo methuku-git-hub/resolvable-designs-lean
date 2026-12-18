@@ -67,17 +67,22 @@ avoiding a prescribed family of sufficiently small maximum point degree. **Every
 completion at the specified index has the stated number of resolutions. This allows
 the rule from Paper I to return any qualifying completion.
 
-**Corollary 3.** Retain each allowed block independently with probability $p$.
-If $B_e$ is the number of allowed blocks through row $e$, the probability of
-containing a resolvable design of admissible index $v\le h$ is
+**Corollary 3.** Fix $0<\gamma<1$. There exists $0<\eta\le 1/4$, depending
+only on $k,t,h,\gamma$, such that the following holds when $k\mid n$ and
+the forbidden family $F$ satisfies $\Delta_t(F)\le\eta B$.
+Retain each allowed block independently with probability $p$. Write $B_e$ for
+the number of allowed blocks through row $e$. For every admissible index
+$1\le v\le h$, the probability of containing a resolvable design of index $v$ is
 
 $$
 \exp\!\left(-\sum_e\Pr\!\left(\operatorname{Bin}(B_e,p)<v\right)\right)+o(1).
 $$
 
-The error is uniform in the host and $p\in[0,1]$. For $t\ge2$ the same estimate
-holds with the lower bound on the number of resolutions. On the complete host the
-threshold is asymptotic to $\log\binom nt/B\sim t(k-t)!\log n/n^{k-t}$.
+The error is uniform over all hosts satisfying this bound, all admissible
+$1\le v\le h$ and all $p\in[0,1]$. For $t\ge 2$ the same $\eta$ and the
+same estimate apply when we require at least $r_v^{(1-\gamma)M_v}$ resolutions.
+
+On the complete host the threshold is asymptotic to $\log\binom nt/B\sim t(k-t)!\log n/n^{k-t}$.
 The limiting probability at a fixed point $x$ of the critical window is $\exp(-e^{-x})$.
 
 ### Exact Lean statement
