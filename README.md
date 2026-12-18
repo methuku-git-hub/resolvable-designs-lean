@@ -1,21 +1,31 @@
 # Hitting times for resolvable designs in random hypergraphs
 
 This repository contains a Lean 4 and Mathlib formalization of Proposition 2, Theorem 1
-and Corollary 3 of *Hitting times for resolvable designs in random hypergraphs*, by Dong
-Yeap Kang, Hyunwoo Lee and Abhishek Methuku. The only result used from [Paper
-I](https://github.com/methuku-git-hub/ordinary-designs-lean) is its prescribed-packing
-lemma. [`WithPaperI.lean`](WithPaperI.lean) gives the unconditional results
+and Corollary 3 of *Hitting times for resolvable designs in random hypergraphs*,
+by Dong Yeap Kang, Hyunwoo Lee, Yongjin Lee and Abhishek Methuku.
+The only result used from [Paper I](https://github.com/methuku-git-hub/ordinary-designs-lean)
+is its prescribed-packing lemma. [`WithPaperI.lean`](WithPaperI.lean) gives the unconditional results
 `Designs.Resolvable.resolvable` and `Designs.Resolvable.window_and_threshold`.
 
 [Exact Lean statement](#exact-lean-statement) · [Proof dependencies](#proof-dependencies) · [Proof guide](ProofGuide.md) · [Building](#building)
 
 ## Abstract
 
-A resolution of a design is a partition of its blocks into parallel classes, each of which partitions the point set. Fix integers $k>t\ge 1$ and $\lambda\ge 1$, and suppose that $k\mid n$ and the necessary divisibility conditions for the existence of a $t\text{-}(n,k,\lambda)$ design hold. Expose the $k$-subsets of an $n$-element set in a uniformly random order. We prove that, with high probability, a resolvable simple $t\text{-}(n,k,\lambda)$ design first appears exactly when every $t$-set has been covered at least $\lambda$ times. In particular, this determines the hitting time for Kirkman triple systems when $n\equiv 3\pmod{6}$.
+A design is resolvable if its blocks can be partitioned into parallel classes, each of which partitions the point set. Fix integers $k>t\ge 1$ and $\lambda\ge 1$, and let $n$ tend to infinity through multiples of $k$ satisfying the necessary divisibility conditions for a $t\text{-}(n,k,\lambda)$ design.
 
-For $t\ge 2$ and any fixed $0<\varepsilon<1$, we show that with high probability some design present at this hitting time admits at least $r^{(1-\varepsilon)M}$ distinct resolutions, where $M$ is the number of blocks and $r$ is the number of blocks through a point. We also determine the sharp threshold and the limiting probability throughout the critical window in a binomial $k$-uniform hypergraph on $n$ vertices. For $t\ge 2$, the same limiting probability holds even when we impose this lower bound on the number of resolutions.
+Expose the $k$-subsets of an $n$-element set in a uniformly random order. We prove that, with high probability, a simple resolvable $t\text{-}(n,k,\lambda)$ design first appears exactly when every $t$-set has been covered at least $\lambda$ times. In particular, when $n\equiv 3\pmod{6}$, a Kirkman triple system appears with high probability as soon as the last pair is covered in the random triple process.
 
-The key step for $t\ge 2$ is to construct sparse packings such that every completion to a design of index $\lambda$ admits this many resolutions. We obtain such a completion at the hitting time using the prescribed-packing lemma from our companion paper.
+Let $M$ be the number of blocks in a $t\text{-}(n,k,\lambda)$ design and $r$ the number of blocks through a point. For $t\ge 2$ and any fixed $0<\varepsilon<1$, with high probability some design present at this hitting time admits at least $r^{(1-\varepsilon)M}$ distinct partitions of its blocks into parallel classes. This bound is asymptotically optimal in the exponent, since there are at most $r^M$ such partitions.
+
+A key ingredient of our proof for $t\ge 2$ is the construction of partial Steiner systems, that is, collections of $k$-sets in which every $t$-set is covered at most once. These systems have small maximum $(t-1)$-degree and are constructed so that every $t\text{-}(n,k,\lambda)$ design containing one of them admits at least $r^{(1-\varepsilon)M}$ distinct partitions into parallel classes. We then apply the prescribed-packing lemma from our companion paper on hitting times for designs to obtain such a design at the hitting time.
+
+We also determine the sharp threshold for the existence of a resolvable design in the binomial random $k$-uniform hypergraph $H^k(n,p)$. Write $N=\binom{n}{t}$ and $B=\binom{n-t}{k-t}$. For each fixed $x\in\mathbb R$, if
+
+$$
+pB=\log N+(\lambda-1)\log\log N-\log((\lambda-1)!)+x,
+$$
+
+then the probability that $H^k(n,p)$ contains a simple resolvable $t\text{-}(n,k,\lambda)$ design tends to $\exp(-e^{-x})$. For $t\ge 2$, the same limit holds for the probability that $H^k(n,p)$ contains a design admitting at least $r^{(1-\varepsilon)M}$ distinct partitions into parallel classes.
 
 ## The mathematical statement
 
@@ -221,8 +231,9 @@ with the manuscript is a separate mathematical question.
 ## Sources and attribution
 
 The mathematical source is *Hitting times for resolvable designs in random hypergraphs*,
-by Dong Yeap Kang, Hyunwoo Lee and Abhishek Methuku. The [metadata](formalization.yaml)
-identifies the manuscript by its source hash and maps the results to their Lean declarations.
+by Dong Yeap Kang, Hyunwoo Lee, Yongjin Lee and Abhishek Methuku.
+The [metadata](formalization.yaml) identifies the manuscript by its source hash and
+maps the results to their Lean declarations.
 
 Abhishek Methuku is the formalization author and responsible maintainer.
 OpenAI Codex was used extensively under human direction for Lean formalization,
